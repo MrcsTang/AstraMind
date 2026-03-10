@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AstraMind  AI Research Wizard</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- Global Overlay -->
+    <div id="overlay">
+      <div class="overlay-spinner"></div>
+      <div class="overlay-msg" id="overlayMsg">处理中，请稍候</div>
+    </div>
+    <div id="toast-container"></div>
+
+    <div id="app">
+      <!-- ====== Header ====== -->
+      <header id="header">
+        <div class="header-logo">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="var(--primary)" opacity=".9"/>
+            <circle cx="12" cy="12" r="3.5" fill="var(--accent)" opacity=".8"/>
+          </svg>
+          AstraMind
+        </div>
+        <div class="header-divider"></div>
+        <span class="header-subtitle">AI Research Wizard v2</span>
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="header-spacer"></div>
+        <div class="checkpoint-badge" title="当前检查点">
+          <span style="color:var(--text-muted);font-size:10px;flex-shrink:0;">CKPT</span>
+          <span id="cpName"></span>
+        </div>
+        <div class="status-badge" id="healthBtn" title="点击检测连接状态">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusLabel">未连接</span>
+        </div>
+      </header>
+
+      <!-- ====== Sidebar ====== -->
+      <aside id="sidebar">
+        <div class="sidebar-section-title">研究流程  7 步</div>
+        <div class="step-list" id="stepList"></div>
+        <!-- "查看检查点" 和 "执行日志" 按钮已移除 -->
+      </aside>
+
+      <!-- ====== Main Content ====== -->
+      <main id="main">
+        <div class="main-toolbar">
+          <span class="step-label" id="stepLabel">Step 1  研究想法输入</span>
+          <div class="btn-row" id="toolbarActions"></div>
+        </div>
+        <div class="main-body" id="mainBody"></div>
+      </main>
+
+      <!-- ====== Right Panel ====== -->
+      <aside id="panel">
+        <div class="panel-tabs">
+          <button class="tab-btn is-active" data-tab="markdown">Markdown</button>
+          <button class="tab-btn" data-tab="history">历史记录</button>
+        </div>
+
+        <!-- Markdown Tab -->
+        <div class="tab-content is-active" id="tab-markdown">
+          <div style="display:flex;align-items:center;margin-bottom:10px;">
+            <span style="font-size:11px;color:var(--text-muted);">已确认内容预览（接受步骤时自动更新）</span>
+          </div>
+          <div class="md-body md-empty" id="markdownBody">完成各步骤后，此处将显示已确认的研究计划内容</div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-content" id="tab-history">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <span style="font-size:11px;color:var(--text-muted);">仅展示成功归档的 Markdown 结果</span>
+            <button class="btn btn-neutral btn-sm" id="btnRefreshHistory">刷新</button>
+          </div>
+          <div class="memory-results" id="historyList">
+            <div class="md-empty">暂无历史记录</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Scripts (loaded in dependency order) -->
+    <script src="/static/js/config.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/state.js"></script>
+    <script src="/static/js/thinking.js"></script>
+    <script src="/static/js/render.js"></script>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
